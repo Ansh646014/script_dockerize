@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 import uvicorn
 import psycopg2
+import os
 
 app=FastAPI()
 @app.get("/")
@@ -11,12 +12,8 @@ def home():
 
 @app.get("/db-check")
 def db_check():
-    conn=psycopg2.connect(
-        host="db",
-        database="mydb",
-        user="myuser",
-        password="mypassword"   
-    )
+    conn=psycopg2.connect(os.environ["DATABASE_URL"])
+    
     
     
     curr=conn.cursor()
